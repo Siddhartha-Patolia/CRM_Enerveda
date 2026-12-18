@@ -26,6 +26,8 @@ SHEETS_SERVICE_ACCOUNT_JSON = os.environ.get("SHEETS_SERVICE_ACCOUNT_JSON", "")
 SHEETS_SERVICE_ACCOUNT_FILE = os.environ.get("SHEETS_SERVICE_ACCOUNT_FILE", "secrets/sheets_service_account.json")
 
 GOOGLE_SHEETS_ID = os.environ.get("GOOGLE_SHEETS_ID", "")
+# Must match the tab's name in the spreadsheet exactly; update it if the tab is renamed.
+GOOGLE_SHEETS_TAB = os.environ.get("GOOGLE_SHEETS_TAB") or "REI 2026"
 # Outreach email is sent through the Gmail API (HTTPS — Railway blocks outbound SMTP) as
 # this Workspace mailbox, using an OAuth token created once with scripts/gmail_login.py.
 # Replies land in its inbox unless REPLY_TO_EMAIL is set. EMAIL_CC / EMAIL_BCC are optional

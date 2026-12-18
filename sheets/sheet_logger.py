@@ -8,7 +8,8 @@ from google_auth import get_sheets_credentials
 
 logger = logging.getLogger(__name__)
 
-_SHEET_NAME = "Sheet1"
+# Quoted for A1 notation, since tab names can contain spaces (a literal ' is doubled).
+_SHEET_NAME = "'" + config.GOOGLE_SHEETS_TAB.replace("'", "''") + "'"
 _HEADER_RANGE = f"{_SHEET_NAME}!A1:I1"
 _APPEND_RANGE = f"{_SHEET_NAME}!A:I"
 _HEADER = [
@@ -36,8 +37,8 @@ def _ensure_header(service) -> None:
         .get(spreadsheetId=config.GOOGLE_SHEETS_ID, range=_HEADER_RANGE)
         .execute()
     )
-    values = result.get("values", [])
-    if not values or values[0] != _HEADER:
+    # Only fill an empty row 1: staff may sort or edit the sheet, so it can hold a contact.
+    if not result.get("values"):
         service.spreadsheets().values().update(
             spreadsheetId=config.GOOGLE_SHEETS_ID,
             range=_HEADER_RANGE,
